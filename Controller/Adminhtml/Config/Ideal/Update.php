@@ -43,7 +43,7 @@ class Update extends Action
      */
     protected function _isAllowed()
     {
-        return $this->_authorization->isAllowed('Fatchip_Computop::computop_ideal_update');
+        return $this->_authorization->isAllowed('Fatchip_Computop::computop_configuration_payment');
     }
 
     /**

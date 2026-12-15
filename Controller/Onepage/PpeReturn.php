@@ -41,6 +41,11 @@ class PpeReturn extends \Magento\Framework\App\Action\Action implements CsrfAwar
     protected $totalsCollector;
 
     /**
+     * @var \Fatchip\Computop\Helper\Api
+     */
+    protected $apiHelper;
+
+    /**
      * Constructor
      *
      * @param \Magento\Framework\App\Action\Context           $context
@@ -49,6 +54,7 @@ class PpeReturn extends \Magento\Framework\App\Action\Action implements CsrfAwar
      * @param \Fatchip\Computop\Helper\Encryption             $encryptionHelper
      * @param \Fatchip\Computop\Helper\Checkout               $checkoutHelper
      * @param \Magento\Quote\Model\Quote\TotalsCollector      $totalsCollector
+     * @param \Fatchip\Computop\Helper\Api                    $apiHelper
      */
     public function __construct(
         \Magento\Framework\App\Action\Context $context,
@@ -56,7 +62,8 @@ class PpeReturn extends \Magento\Framework\App\Action\Action implements CsrfAwar
         \Fatchip\Computop\Model\ResourceModel\ApiLog $apiLog,
         \Fatchip\Computop\Helper\Encryption $encryptionHelper,
         \Fatchip\Computop\Helper\Checkout $checkoutHelper,
-        \Magento\Quote\Model\Quote\TotalsCollector $totalsCollector
+        \Magento\Quote\Model\Quote\TotalsCollector $totalsCollector,
+        \Fatchip\Computop\Helper\Api $apiHelper
     ) {
         parent::__construct($context);
         $this->checkoutSession = $checkoutSession;
@@ -64,6 +71,7 @@ class PpeReturn extends \Magento\Framework\App\Action\Action implements CsrfAwar
         $this->encryptionHelper = $encryptionHelper;
         $this->checkoutHelper = $checkoutHelper;
         $this->totalsCollector = $totalsCollector;
+        $this->apiHelper = $apiHelper;
     }
 
     /**
@@ -190,7 +198,10 @@ class PpeReturn extends \Magento\Framework\App\Action\Action implements CsrfAwar
          * They also redirect to the failure URL in that case.............
          * This controller has to discern if it is a real failure or a successful payment process
          */
-        if ($this->isPayPalExpressSuccessReturn($response) === true) {
+        if ($this->isPayPalExpressSuccessReturn($response) === true
+            && $this->encryptionHelper->isResponseMacValid($response) === true
+            && $this->apiHelper->isTemporaryRefNrOfQuote($response['refnr'] ?? '', $this->checkoutSession->getQuote()->getId()) === true
+        ) {
             $this->updateQuoteWithPayPalAddress($response);
 
             $this->checkoutSession->setComputopPpePayId($response['PayID']);

@@ -145,7 +145,7 @@ class Creditcard extends RedirectPayment
      */
     public function getFailureUrl()
     {
-        return $this->urlBuilder->getUrl('computop/onepage/ccReturn', ['status' => 'failure']);
+        return $this->urlBuilder->getUrl('computop/onepage/ccReturn', ['status' => 'failure', 'ct' => $this->getReturnToken()]);
     }
 
     /**
@@ -155,7 +155,7 @@ class Creditcard extends RedirectPayment
      */
     public function getCancelUrl()
     {
-        return $this->urlBuilder->getUrl('computop/onepage/ccReturn', ['status' => 'cancel']);
+        return $this->urlBuilder->getUrl('computop/onepage/ccReturn', ['status' => 'cancel', 'ct' => $this->getReturnToken()]);
     }
 
     /**

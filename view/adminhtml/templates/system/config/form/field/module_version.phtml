@@ -4,4 +4,4 @@
  * @see \Fatchip\Computop\Block\Adminhtml\Config\Form\Field\ModuleVersion
  */
 ?>
-<span><?php echo $block->getModuleVersion(); ?></span>
+<span><?php echo $block->escapeHtml($block->getModuleVersion()); ?></span>
