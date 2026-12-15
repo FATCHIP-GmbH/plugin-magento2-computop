@@ -1,6 +1,6 @@
 # Changelog - Computop Paymet Connector for Magento 2
 
-### Unreleased
+### 1.3.4
 * Improved validation of returns and notifications, a configured HMAC key is now required
 * HMAC key and encryption password are now stored encrypted, existing values are converted by setup:upgrade
 * Added test mode option for Przelewy24 direct mode (default: off), test systems have to enable it
